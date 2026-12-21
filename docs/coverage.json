@@ -1,0 +1,29 @@
+{
+  "edition": "TN Samacheer Class XII Physics Vol-1 (Revised 2023 / Reprint 2024)",
+  "pdfPageOffset": 8,
+  "totalPdfPages": 352,
+  "phase": "Chapters 1 & 2 Complete + Electron Windows Desktop Build",
+  "completedBatches": [
+    "batch-0",
+    "batch-1",
+    "batch-2",
+    "batch-3",
+    "batch-4",
+    "batch-5",
+    "batch-6",
+    "batch-7",
+    "batch-8",
+    "batch-9",
+    "ch2-part1",
+    "ch2-part2",
+    "ch2-part3",
+    "ch2-eval"
+  ],
+  "chapters": {
+    "ch1": { "title": "Electrostatics", "totalSections": 45, "readySections": 45, "status": "complete", "examples": 24, "evaluationMcqs": 15 },
+    "ch2": { "title": "Current Electricity", "totalSections": 30, "readySections": 30, "status": "complete", "examples": 28, "evaluationMcqs": 15 },
+    "ch3": { "title": "Magnetism and Magnetic Effects of Electric Current", "totalSections": 34, "readySections": 0, "status": "pending" },
+    "ch4": { "title": "Electromagnetic Induction and Alternating Current", "totalSections": 41, "readySections": 0, "status": "pending" },
+    "ch5": { "title": "Electromagnetic Waves", "totalSections": 19, "readySections": 0, "status": "pending" }
+  }
+}

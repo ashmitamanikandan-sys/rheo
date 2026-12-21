@@ -1,0 +1,48 @@
+import type { MemoryBankEntry } from '../../../types/curriculum';
+
+export const CH2_MEMORY: MemoryBankEntry[] = [
+  {
+    id: 'ch2-m-bb-roy',
+    chapterId: 'ch2',
+    sectionNumber: '2.2.3',
+    title: 'Carbon Resistor Colour Code (0–9 + Tolerance)',
+    analogy: 'Like reading a two-digit number followed by a scientific-notation zero count (×10ⁿ), always holding the shiny metallic tolerance ring on your RIGHT.',
+    analogyLimit: 'Four-band resistors have 2 significant digits + multiplier + tolerance (metallic gold/silver bands never come first on the left).',
+    mnemonic: 'B B R O Y of Great Britain had a Very Good Wife (0-Black, 1-Brown, 2-Red, 3-Orange, 4-Yellow, 5-Green, 6-Blue, 7-Violet, 8-Gray, 9-White).',
+    formulaRecognition: 'R = (Band1 · 10 + Band2) × 10^(Band3) Ω ± Tolerance (Gold 5%, Silver 10%, None 20%).',
+    examAnchor: 'Practice decoding both colour-to-ohms (Fig 2.12: Green-Blue-Orange-Gold = 56 kΩ ±5%) and ohms-to-colour (MCQ 4: 47 ± 4.7 kΩ).',
+  },
+  {
+    id: 'ch2-m-cells-series-parallel',
+    chapterId: 'ch2',
+    sectionNumber: '2.4.4',
+    title: 'When Cells in Series Beat Parallel (and Vice Versa)',
+    analogy: 'Series stacks battery voltage to push past a huge roadblock R (works best when R >> nr); parallel widens internal lanes so cells don’t choke each other when pushing into a near-short-circuit R (works best when r >> R).',
+    analogyLimit: 'Assumes identical cells connected with same polarity.',
+    mnemonic: 'Series shines when R is HUGE (r << R); Parallel shines when r is HUGE (r >> R).',
+    formulaRecognition: 'Series: I = nε/(nr+R); Parallel: I = nε/(r+nR).',
+    examAnchor: 'Both regimes yield I ≈ n I₁ in their favourable limit and only I₁ in the opposite limit!',
+  },
+  {
+    id: 'ch2-m-wheatstone-potentiometer',
+    chapterId: 'ch2',
+    sectionNumber: '2.5.5',
+    title: 'Zero-Current Null Point Mastery',
+    analogy: 'Comparing weights on a perfectly balanced see-saw takes ZERO sideways force from the test mass once balanced—similarly, at I_G = 0 no current leaks through the galvanometer.',
+    analogyLimit: 'Requires driver battery EMF Bt > cell EMF ε in a potentiometer, otherwise no balance point exists along the wire.',
+    mnemonic: 'Null Point = I_G is ZERO ⇒ Bridge: P/Q = R/S = l₁/l₂ | Potentiometer: ε ∝ l.',
+    formulaRecognition: 'Meter bridge: P = Q l₁/(100−l₁); Potentiometer internal resistance: r = R(l₁ − l₂)/l₂.',
+    examAnchor: 'Explain clearly why potentiometer beats voltmeter for measuring EMF: zero current drawn ⇒ V_measured = ε without Ir loss.',
+  },
+  {
+    id: 'ch2-m-thermoelectric',
+    chapterId: 'ch2',
+    sectionNumber: '2.7.3',
+    title: 'Three Reversible Thermoelectric Effects vs Joule Heating',
+    analogy: 'Joule heating is one-way friction (always warms regardless of traffic direction); Seebeck, Peltier, and Thomson are reversible heat-charge pumps that flip sign when you flip current or temperature.',
+    analogyLimit: 'Joule I²Rt heat still occurs simultaneously inside real wires alongside Peltier/Thomson effects.',
+    mnemonic: 'Cu-Positive Thomson (Cu, Ag, Zn, Cd) carries heat WITH current; Fe-Negative (Fe, Pt, Ni, Co, Hg) carries OPPOSITE.',
+    formulaRecognition: 'Seebeck: ΔT → EMF | Peltier: I → junction heat ΔQ | Thomson: single bar ΔT + I.',
+    examAnchor: 'Know the copper vs iron Thomson diagrams (Fig 2.37a vs 2.37b) and one application each.',
+  },
+];

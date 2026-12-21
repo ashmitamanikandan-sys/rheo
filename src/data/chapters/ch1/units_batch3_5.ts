@@ -1,0 +1,43 @@
+import type { UnitAtlasEntry } from '../../../types/curriculum';
+
+export const CH1_UNITS_BATCH3_5: UnitAtlasEntry[] = [
+  {
+    id: 'ch1-u-dipole-moment',
+    chapterId: 'ch1',
+    sectionNumber: '1.4.1',
+    quantity: 'Electric dipole moment',
+    symbol: 'p',
+    siUnit: 'coulomb metre (C·m)',
+    baseSiUnit: 'A · s · m',
+    dimensionalFormula: '[M⁰ L¹ T¹ A¹]',
+    equivalentUnits: ['1 debye (D) ≈ 3.336 × 10⁻³⁰ C·m (molecular scale)'],
+    conversionsAndPrefixes: ['Molecular dipoles like HCl or H₂O are ~10⁻³⁰ C·m'],
+    reasoningCue: 'Defined as charge × separation (2qa), so C × m = C·m.',
+  },
+  {
+    id: 'ch1-u-potential',
+    chapterId: 'ch1',
+    sectionNumber: '1.5.1',
+    quantity: 'Electrostatic potential / potential difference',
+    symbol: 'V, ΔV',
+    siUnit: 'volt (V)',
+    baseSiUnit: 'kg · m² · s⁻³ · A⁻¹',
+    dimensionalFormula: '[M¹ L² T⁻³ A⁻¹]',
+    equivalentUnits: ['1 V = 1 J C⁻¹', '1 V m⁻¹ = 1 N C⁻¹'],
+    conversionsAndPrefixes: ['1 kV = 10³ V, 1 mV = 10⁻³ V'],
+    reasoningCue: 'Work per unit charge V = W/q′, so joule per coulomb equals volt.',
+  },
+  {
+    id: 'ch1-u-flux',
+    chapterId: 'ch1',
+    sectionNumber: '1.6.1',
+    quantity: 'Electric flux',
+    symbol: 'Φ_E',
+    siUnit: 'N m² C⁻¹',
+    baseSiUnit: 'kg · m³ · s⁻³ · A⁻¹',
+    dimensionalFormula: '[M¹ L³ T⁻³ A⁻¹]',
+    equivalentUnits: ['1 N m² C⁻¹ = 1 V · m'],
+    conversionsAndPrefixes: ['Area cm² → m² requires multiplying by 10⁻⁴ (e.g. 5 cm × 10 cm = 50 × 10⁻⁴ m²)'],
+    reasoningCue: 'Product of electric field (N C⁻¹) and area (m²) gives N m² C⁻¹.',
+  },
+];

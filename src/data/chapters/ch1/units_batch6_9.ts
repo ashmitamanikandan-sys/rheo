@@ -1,0 +1,43 @@
+import type { UnitAtlasEntry } from '../../../types/curriculum';
+
+export const CH1_UNITS_BATCH6_9: UnitAtlasEntry[] = [
+  {
+    id: 'ch1-u-capacitance',
+    chapterId: 'ch1',
+    sectionNumber: '1.8.1',
+    quantity: 'Capacitance',
+    symbol: 'C',
+    siUnit: 'farad (F)',
+    baseSiUnit: 'kg⁻¹ · m⁻² · s⁴ · A²',
+    dimensionalFormula: '[M⁻¹ L⁻² T⁴ A²]',
+    equivalentUnits: ['1 F = 1 C V⁻¹'],
+    conversionsAndPrefixes: ['1 μF = 10⁻⁶ F', '1 nF = 10⁻⁹ F', '1 pF = 10⁻¹² F'],
+    reasoningCue: 'From C = Q/V, coulomb divided by volt gives farad.',
+  },
+  {
+    id: 'ch1-u-energy-density',
+    chapterId: 'ch1',
+    sectionNumber: '1.8.2',
+    quantity: 'Electrostatic energy density',
+    symbol: 'u_E',
+    siUnit: 'J m⁻³',
+    baseSiUnit: 'kg · m⁻¹ · s⁻²',
+    dimensionalFormula: '[M¹ L⁻¹ T⁻²]',
+    equivalentUnits: ['Same dimensions as pressure (N m⁻²)'],
+    conversionsAndPrefixes: ['u_E = ½ε₀E²'],
+    reasoningCue: 'Energy (J) divided by volume (m³) between plates gives J m⁻³.',
+  },
+  {
+    id: 'ch1-u-dielectric-strength',
+    chapterId: 'ch1',
+    sectionNumber: '1.7.6',
+    quantity: 'Dielectric strength',
+    symbol: 'E_max',
+    siUnit: 'V m⁻¹',
+    baseSiUnit: 'kg · m · s⁻³ · A⁻¹',
+    dimensionalFormula: '[M¹ L¹ T⁻³ A⁻¹]',
+    equivalentUnits: ['Air: 3 × 10⁶ V m⁻¹', 'Mica: 100 × 10⁶ V m⁻¹'],
+    conversionsAndPrefixes: ['1 MV m⁻¹ = 10⁶ V m⁻¹'],
+    reasoningCue: 'Maximum electric field before breakdown—so it has electric field units V m⁻¹.',
+  },
+];

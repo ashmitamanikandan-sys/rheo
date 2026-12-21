@@ -1,0 +1,115 @@
+import type { SceneDefinition } from '../../../types/curriculum';
+
+export const CH1_SCENES_BATCH6_9: SceneDefinition[] = [
+  {
+    id: 'scene-ch1-1-7',
+    lessonId: 'ch1-1-7',
+    title: 'Conductors in Equilibrium, Shielding, Induction & Dielectrics',
+    coordinateConvention: 'External field E_ext rightward (+x); induced opposing field E_int leftward (−x).',
+    units: 'Field E in V m⁻¹, dielectric strength in V m⁻¹',
+    proportionsNote: 'Bound charges ±σ_b inside dielectrics are schematic dipole chains, not free electrons.',
+    legend: [
+      { label: 'Free / induced +', symbol: '+', color: '#F0B865', meaning: 'Positive charge region' },
+      { label: 'Electrons / −', symbol: '−', color: '#78B7FF', meaning: 'Negative charge region' },
+      { label: 'Net field E', symbol: 'E', color: '#5CE0A8', meaning: 'Resultant field (0 inside conductor; reduced inside dielectric)' },
+    ],
+    states: [
+      {
+        id: 'fig1-42-conductor',
+        title: 'Figures 1.42–1.45: Conductor Equilibrium (E_in = 0, E_out = σ/ε₀ n̂)',
+        caption: 'Free electrons shift opposite E_ext in ~10⁻¹⁶ s until E_int = −E_ext, making E_inside = 0, Q_inside = 0, surface equipotential, and E_outside = (σ/ε₀) n̂.',
+        revealedLabels: ['E_inside = 0', 'Q_encl = 0', 'E_surface ⊥ surface'],
+        reducedMotionSummary: 'Conductor in external field showing induced surface charges canceling internal field.',
+      },
+      {
+        id: 'fig1-46-shielding',
+        title: 'Figures 1.46–1.47: Electrostatic Shielding & Induction',
+        caption: 'Cavity field inside a conductor (Faraday cage / metal bus) is zero regardless of exterior lightning. Induction + grounding charges a sphere without contact.',
+        revealedLabels: ['E_cavity = 0', 'Grounding removes repelled e⁻'],
+        reducedMotionSummary: 'Faraday cage cavity with E=0 and 4-step electrostatic induction + grounding sequence.',
+      },
+      {
+        id: 'fig1-48-dielectric',
+        title: 'Figures 1.48–1.50: Polar/Non-Polar Dielectrics & Bound Charges',
+        caption: 'Dielectrics have NO free electrons; E_ext aligns dipoles producing bound surface charges ±σ_b and weaker opposing E_int so net E_inside ≠ 0 (reduced, not zero!).',
+        revealedLabels: ['Non-polar stretched', 'Polar aligned', 'Net E = E_ext − E_int > 0'],
+        reducedMotionSummary: 'Dielectric slab polarization showing bound surface charges ±σ_b and reduced nonzero net field.',
+      },
+    ],
+    validationRefs: ['Vol-1 Printed pp. 46–53, Figs. 1.42–1.51 & Table 1.1 (PDF pp. 54–61)'],
+  },
+  {
+    id: 'scene-ch1-1-8',
+    lessonId: 'ch1-1-8',
+    title: 'Parallel-Plate Capacitor, Dielectric Insertion & Combinations',
+    coordinateConvention: 'Left plate +Q, right plate −Q separated by d; uniform E from + plate to − plate.',
+    units: 'C in farad (F), Q in C, V in V, U in J',
+    proportionsNote: 'Fringing fields at plate edges are neglected under d² ≪ A.',
+    legend: [
+      { label: 'Positive plate', symbol: '+Q', color: '#F0B865', meaning: 'Higher potential plate' },
+      { label: 'Negative plate', symbol: '−Q', color: '#78B7FF', meaning: 'Lower potential plate' },
+      { label: 'Field / Energy', symbol: 'u_E', color: '#5CE0A8', meaning: 'Energy stored in field: u_E = ½ε₀E²' },
+    ],
+    states: [
+      {
+        id: 'fig1-54-plates',
+        title: 'Figures 1.52–1.54: Parallel Plate Capacitor C = ε₀A/d',
+        caption: 'Battery transfers −Q leaving +Q and −Q on plates of area A separated by d. E = Q/(ε₀A) and V = Ed give C = ε₀A/d; energy resides in field u_E = ½ε₀E².',
+        revealedLabels: ['C = ε₀A/d', 'U = Q²/(2C) = ½CV²', 'u_E = ½ε₀E²'],
+        reducedMotionSummary: 'Parallel plates +Q and −Q with uniform field E and stored energy density.',
+      },
+      {
+        id: 'fig1-56-57-dielectric',
+        title: 'Figures 1.56–1.57 & Table 1.2: Battery Disconnected vs Connected',
+        caption: 'Disconnected: Q constant, V↓ (V₀/ε_r), E↓, C↑ (ε_r C₀), U↓ (U₀/ε_r). Connected: V constant, E constant, Q↑ (ε_r Q₀), C↑, U↑ (ε_r U₀).',
+        revealedLabels: ['Disconnected: Q const, U ↓', 'Connected: V const, U ↑'],
+        reducedMotionSummary: 'Side-by-side comparison of isolated vs battery-connected dielectric insertion.',
+      },
+      {
+        id: 'fig1-58-59-combo',
+        title: 'Figures 1.58–1.59: Series (Same Q) vs Parallel (Same V)',
+        caption: 'Series: same Q, V = V₁+V₂+V₃ → 1/C_s = Σ 1/Cᵢ (C_s < smallest). Parallel: same V, Q = Q₁+Q₂+Q₃ → C_p = Σ Cᵢ (C_p > largest).',
+        revealedLabels: ['Series: same Q', 'Parallel: same V'],
+        reducedMotionSummary: 'Series and parallel capacitor circuit diagrams with charge and voltage rules.',
+      },
+    ],
+    validationRefs: ['Vol-1 Printed pp. 53–63, Figs. 1.52–1.59 & Table 1.2 (PDF pp. 61–71)'],
+  },
+  {
+    id: 'scene-ch1-1-9',
+    lessonId: 'ch1-1-9',
+    title: 'Curvature Charge Density, Corona Discharge & Van de Graaff Generator',
+    coordinateConvention: 'Connected spheres share equal potential V_A = V_B; Van de Graaff belt travels upward.',
+    units: 'σ in C m⁻², V up to ~10⁷ V',
+    proportionsNote: 'Sharp tips have small radius of curvature r, concentrating σ ∝ 1/r.',
+    legend: [
+      { label: 'High curvature / +', symbol: 'σ ∝ 1/r', color: '#F0B865', meaning: 'Higher charge density on sharper radius' },
+      { label: 'Corona / ions', symbol: '±', color: '#5CE0A8', meaning: 'Ionized air near sharp point' },
+      { label: 'Insulating belt', symbol: '↑', color: '#7657FF', meaning: 'Carries positive charge upward to dome' },
+    ],
+    states: [
+      {
+        id: 'fig1-60-61-curvature',
+        title: 'Figures 1.60–1.61: Connected Spheres (σr = const) & Corona',
+        caption: 'Equal potential V_A = V_B gives q₁/r₁ = q₂/r₂ ⇒ σ₁r₁ = σ₂r₂. Smaller radius has larger σ and stronger field, ionizing air (action at points / corona discharge).',
+        revealedLabels: ['σr = constant', 'Sharp point → high σ → air ionization'],
+        reducedMotionSummary: 'Two unequal connected spheres and sharp pointed conductor showing dense charge accumulation.',
+      },
+      {
+        id: 'fig1-62-arrester',
+        title: 'Figure 1.62: Lightning Arrester (Diverts Safely to Ground)',
+        caption: 'Negative cloud induces + on sharp copper spike; corona discharge neutralizes cloud charge and safely conducts excess negative charge down thick copper rod to Earth.',
+        revealedLabels: ['Sharp copper spike', 'Thick copper rod', 'Buried earth plate'],
+        reducedMotionSummary: 'House protected by pointed copper lightning conductor grounded to buried earth plate.',
+      },
+      {
+        id: 'fig1-63-vdg',
+        title: 'Figure 1.63: Van de Graaff Generator (Up to ~10⁷ V)',
+        caption: 'Motor-driven belt carries + charges sprayed from lower comb D (+10⁴ V) up inside hollow metal dome A; upper comb E induces + onto outer surface of dome.',
+        revealedLabels: ['Dome A', 'Pulleys B, C', 'Lower comb D (+10⁴ V)', 'Upper comb E'],
+        reducedMotionSummary: 'Labelled schematic of Van de Graaff generator with dome, pulleys, belt, lower/upper combs, and insulating stand.',
+      },
+    ],
+    validationRefs: ['Vol-1 Printed pp. 63–67, Figs. 1.60–1.63 & Examples 1.23–1.24 (PDF pp. 71–75)'],
+  },
+];

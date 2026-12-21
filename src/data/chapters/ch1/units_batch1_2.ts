@@ -1,0 +1,43 @@
+import type { UnitAtlasEntry } from '../../../types/curriculum';
+
+export const CH1_UNITS_BATCH1_2: UnitAtlasEntry[] = [
+  {
+    id: 'ch1-u-permittivity',
+    chapterId: 'ch1',
+    sectionNumber: '1.2',
+    quantity: 'Permittivity of free space (ε₀) & Coulomb constant (k)',
+    symbol: 'ε₀, k',
+    siUnit: 'ε₀: C² N⁻¹ m⁻² · k: N m² C⁻²',
+    baseSiUnit: 'ε₀: A² · s⁴ · kg⁻¹ · m⁻³',
+    dimensionalFormula: 'ε₀: [M⁻¹ L⁻³ T⁴ A²]',
+    equivalentUnits: ['ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻²', 'k = 1/(4πε₀) = 9 × 10⁹ N m² C⁻²'],
+    conversionsAndPrefixes: ['Relative permittivity ε_r = ε / ε₀ is dimensionless (vacuum/air ≈ 1, water ≈ 80)'],
+    reasoningCue: 'From F = q₁q₂/(4πε₀r²), isolating ε₀ gives C²/(N·m²), the exact inverse unit of k.',
+  },
+  {
+    id: 'ch1-u-electric-field',
+    chapterId: 'ch1',
+    sectionNumber: '1.3.1',
+    quantity: 'Electric field intensity',
+    symbol: 'E',
+    siUnit: 'N C⁻¹ (newton per coulomb)',
+    baseSiUnit: 'kg · m · s⁻³ · A⁻¹',
+    dimensionalFormula: '[M¹ L¹ T⁻³ A⁻¹]',
+    equivalentUnits: ['1 N C⁻¹ = 1 V m⁻¹ (shown later in §1.5.5)'],
+    conversionsAndPrefixes: ['Typical fields range from 10³ N C⁻¹ to 10⁶ N C⁻¹ (air breakdown ~3 × 10⁶ V m⁻¹)'],
+    reasoningCue: 'Defined as force per unit charge E = F/q₀, so its unit is immediately newton divided by coulomb (N C⁻¹).',
+  },
+  {
+    id: 'ch1-u-charge-densities',
+    chapterId: 'ch1',
+    sectionNumber: '1.3.3',
+    quantity: 'Linear (λ), Surface (σ), and Volume (ρ) charge densities',
+    symbol: 'λ, σ, ρ',
+    siUnit: 'λ: C m⁻¹ · σ: C m⁻² · ρ: C m⁻³',
+    baseSiUnit: 'A·s·m⁻¹ / A·s·m⁻² / A·s·m⁻³',
+    dimensionalFormula: '[L⁻¹ T A], [L⁻² T A], [L⁻³ T A]',
+    equivalentUnits: ['dq = λ dl', 'dq = σ dA', 'dq = ρ dV'],
+    conversionsAndPrefixes: ['1 μC cm⁻² = 10⁻⁶ C / 10⁻⁴ m² = 10⁻² C m⁻²'],
+    reasoningCue: 'Count spatial dimensions: 1D wire divides Q by m, 2D surface by m², 3D volume by m³.',
+  },
+];
