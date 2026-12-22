@@ -23,6 +23,7 @@ import {
 import { useAppState } from '../../context/AppStateContext';
 import { BrandMark } from './BrandMark';
 import { CommandPalette } from './CommandPalette';
+import { SpectralBackdrop } from './SpectralBackdrop';
 
 const NAV_GROUPS = [
   {
@@ -128,6 +129,7 @@ export const AppShell: React.FC = () => {
 
   return (
     <div className={`app-shell ${windowFullscreen ? 'is-fullscreen' : ''}`}>
+      <SpectralBackdrop />
       {!focusMode && (
         <aside
           aria-label="Primary navigation"

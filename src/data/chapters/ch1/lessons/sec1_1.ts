@@ -63,6 +63,7 @@ export const LESSON_1_1: Lesson = {
       sceneId: 'scene-ch1-1-1',
       sceneStateId: 'overview-unlabelled',
       altText: 'Three everyday scenes: a hand pushing a block, a person standing on Earth, and a block sliding with friction.',
+      branchIds: ['b-11-simpler-all-forces', 'b-11-why-not-gravity', 'b-11-term-em', 'b-11-deep-atom'],
     },
     {
       id: 'ch1-1-1-s2',
@@ -196,6 +197,61 @@ export const LESSON_1_1: Lesson = {
     'misc-electrostatics-includes-steady-current',
     'misc-gravity-vs-electrostatics',
   ],
+  entryModes: {
+    scratchStartStepId: 'ch1-1-1-s1',
+    normalStartStepId: 'ch1-1-1-s3',
+    scratchSummary: 'Begins with atoms, electrons, nuclei & what a force is before everyday contact examples.',
+    normalSummary: 'Starts directly at the everyday contact-force examples (push, standing on Earth, friction).',
+  },
+  extraPoints: [
+    'Only the four fundamental interactions exist in physics: gravitational, electromagnetic, strong nuclear, and weak nuclear.',
+    'Because nuclear forces act over ~10⁻¹⁵ m and atoms measure ~10⁻¹⁰ m, ordinary macroscopic contact forces are purely electromagnetic.',
+  ],
+  branches: {
+    'b-11-simpler-all-forces': {
+      id: 'b-11-simpler-all-forces',
+      kind: 'simpler',
+      triggerLabel: 'Simpler: why are pushes electrical?',
+      title: 'Why Every Touch Is an Electrical Push',
+      explanation:
+        'Imagine two balloons covered with tiny invisible minus-charge clouds on their outside. Before their hard centers ever touch, the two minus clouds push each other away. Your hand and a wooden box work the same way—outer electrons repel outer electrons!',
+      analogy: 'Two soft magnetic/charge cushions meeting before wood or bone ever merges.',
+      subBranchIds: ['b-11-deep-atom', 'b-11-another-rope'],
+    },
+    'b-11-why-not-gravity': {
+      id: 'b-11-why-not-gravity',
+      kind: 'why',
+      triggerLabel: 'Why is gravity excluded?',
+      title: 'Gravity vs Electromagnetic Contact Forces',
+      explanation:
+        'Gravity acts purely because objects have mass and pulls everything downward. By contrast, normal force, friction, and rope tension only appear when surface atoms squeeze close enough for outer electron shells to resist overlapping.',
+      subBranchIds: ['b-11-another-rope'],
+    },
+    'b-11-term-em': {
+      id: 'b-11-term-em',
+      kind: 'term',
+      triggerLabel: 'Unfamiliar term: Electromagnetic force',
+      title: 'What Does "Electromagnetic" Mean Here?',
+      explanation:
+        'It combines electric forces (between stationary charges, covered in Unit 1) and magnetic forces (between moving charges, covered in Units 2–4). At rest between atomic electron clouds, the electrostatic push dominates.',
+    },
+    'b-11-deep-atom': {
+      id: 'b-11-deep-atom',
+      kind: 'prerequisite',
+      triggerLabel: 'Deeper prerequisite: Neutral atom',
+      title: 'If Atoms Are Neutral, Why Do They Repel?',
+      explanation:
+        'From far away, equal + protons inside and − electrons outside cancel out. When two surfaces come within ~10⁻¹⁰ m, the OUTER electron shells are much closer to each other than to the deep nuclei, so net repulsion wins sharply.',
+    },
+    'b-11-another-rope': {
+      id: 'b-11-another-rope',
+      kind: 'example',
+      triggerLabel: 'Another example: Tension in a rope',
+      title: 'How Tension in a String Is Also Electromagnetic',
+      explanation:
+        'When you pull a rope taut, adjacent molecules try to separate slightly; electromagnetic attraction between shared outer electrons and neighboring nuclei pulls them back together along the string.',
+    },
+  },
   validationStatus: 'source_checked_ai_reasoned_pending_human_review',
   validationNotes:
     'Verified against supplied PDF pages 9–10 (printed pp. 1–2). No independent human physics review recorded yet.',

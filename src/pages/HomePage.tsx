@@ -40,11 +40,14 @@ export const HomePage: React.FC = () => {
         <div className="mono-label" style={{ color: 'var(--uv-soft)' }}>
           TAMIL NADU HIGHER SECONDARY SECOND YEAR · PHYSICS VOLUME I
         </div>
-        <h1 className="display-heading" style={{ margin: 0, fontSize: 'clamp(26px, 3.6vw, 38px)' }}>
+        <h1 className="brand-wordmark" style={{ margin: 0, fontSize: 'clamp(28px, 3.8vw, 42px)', fontWeight: 400 }}>
           rheo.
         </h1>
-        <p style={{ margin: 0, maxWidth: '680px', fontSize: '15.5px', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-          A quiet, local-first physics teacher built around the Samacheer Kalvi textbook. Every concept begins from everyday intuition before introducing formal terminology, step-by-step mathematics, and original diagrams.
+        <p className="editorial-statement" style={{ margin: '2px 0 0', maxWidth: '720px', fontSize: '18.5px', color: 'var(--uv-soft)' }}>
+          From first principles in plain words to exact board mathematics.
+        </p>
+        <p style={{ margin: 0, maxWidth: '680px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+          A quiet, local-first physics teacher built around the Samacheer Kalvi textbook. Every concept offers both Start from scratch and Teach normally paths before formal definitions, step-by-step derivations, and original diagrams.
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '6px' }}>

@@ -16,7 +16,7 @@ export const LessonPage: React.FC = () => {
           Lesson not available yet
         </h1>
         <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
-          Only Batch 0 (Sections 1.1, 1.1.1, and 1.1.2) is authored in the current checkpoint. Future subsections are tracked honestly in the Academy manifest and will unlock batch by batch.
+          Chapters 1 and 2 (Electrostatics and Current Electricity) are complete. Chapters 3–5 remain honestly marked pending in the Academy syllabus manifest.
         </p>
         <Link to="/academy" className="btn btn-primary">
           <ArrowLeft size={14} />

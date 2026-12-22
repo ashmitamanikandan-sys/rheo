@@ -6,14 +6,21 @@ import {
   Bookmark,
   ChevronDown,
   ChevronUp,
+  Compass,
   RotateCcw,
 } from 'lucide-react';
 import { CONTENT_CATALOG, useAppState } from '../../context/AppStateContext';
+import {
+  getStepBranchTriggerIds,
+  resolveBranchesForStep,
+} from '../../engine/tutor/branching';
 import type { Lesson } from '../../types/curriculum';
 import { isEditableTarget } from '../layout/AppShell';
 import { MathBlock } from '../layout/MathBlock';
 import { SceneRenderer } from '../visualization/SceneRenderer';
 import { AskChatGPTBox } from './AskChatGPTBox';
+import { BranchTutorPanel, type BranchStackFrame } from './BranchTutorPanel';
+import { LessonExamPanel } from './LessonExamPanel';
 import { QuizGate } from './QuizGate';
 import { TextbookPane } from './TextbookPane';
 
@@ -29,9 +36,32 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
     recordQuizAttempt,
     toggleBookmark,
     saveAnnotation,
+    setLessonEntryMode,
   } = useAppState();
 
   const savedProgress = userState.lessonProgress[lesson.id];
+  const savedEntryMode = userState.entryChoiceByLesson?.[lesson.id];
+
+  const scratchStartIndex = useMemo(() => {
+    if (!lesson.entryModes?.scratchStartStepId) return 0;
+    const idx = lesson.steps.findIndex((s) => s.id === lesson.entryModes?.scratchStartStepId);
+    return idx >= 0 ? idx : 0;
+  }, [lesson]);
+
+  const normalStartIndex = useMemo(() => {
+    if (lesson.entryModes?.normalStartStepId) {
+      const idx = lesson.steps.findIndex((s) => s.id === lesson.entryModes?.normalStartStepId);
+      if (idx >= 0) return idx;
+    }
+    const firstNonPre = lesson.steps.findIndex(
+      (s) => s.role !== 'prerequisite' && s.role !== 'setting',
+    );
+    return firstNonPre >= 0 ? firstNonPre : 0;
+  }, [lesson]);
+
+  const [entryMode, setEntryMode] = useState<'scratch' | 'normal'>(
+    () => savedEntryMode ?? 'scratch',
+  );
   const [stepIndex, setStepIndex] = useState<number>(() => {
     if (!savedProgress) return 0;
     return Math.min(lesson.steps.length - 1, Math.max(0, savedProgress.lastStepIndex));
@@ -40,17 +70,34 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
     () => savedProgress?.activeTab ?? 'understand',
   );
   const [prereqOpen, setPrereqOpen] = useState(false);
+  const [branchStack, setBranchStack] = useState<BranchStackFrame[]>([]);
   const hydratedLessonRef = useRef<string | null>(null);
 
-  // Restore saved step/tab when switching lessons or once async IndexedDB hydration finishes
+  // Restore saved step/tab/mode when switching lessons or once async IndexedDB hydration finishes
   useEffect(() => {
     if (!loaded) return;
     if (hydratedLessonRef.current === lesson.id) return;
     hydratedLessonRef.current = lesson.id;
     const p = userState.lessonProgress[lesson.id];
-    setStepIndex(p ? Math.min(lesson.steps.length - 1, Math.max(0, p.lastStepIndex)) : 0);
-    setActiveTab(p?.activeTab ?? 'understand');
-  }, [lesson.id, lesson.steps.length, loaded, userState.lessonProgress]);
+    const m = userState.entryChoiceByLesson?.[lesson.id] ?? 'scratch';
+    setEntryMode(m);
+    setBranchStack([]);
+    if (p) {
+      setStepIndex(Math.min(lesson.steps.length - 1, Math.max(0, p.lastStepIndex)));
+      setActiveTab(p.activeTab);
+    } else {
+      setStepIndex(m === 'normal' ? normalStartIndex : scratchStartIndex);
+      setActiveTab('understand');
+    }
+  }, [
+    lesson.id,
+    lesson.steps.length,
+    loaded,
+    normalStartIndex,
+    scratchStartIndex,
+    userState.entryChoiceByLesson,
+    userState.lessonProgress,
+  ]);
 
   // Persist position & consumption only after initial hydration for this lesson
   useEffect(() => {
@@ -71,6 +118,40 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
     [currentStep.checkId],
   );
 
+  const lessonFormulas = useMemo(
+    () => CONTENT_CATALOG.formulas.filter((f) => lesson.formulaIds.includes(f.id)),
+    [lesson.formulaIds],
+  );
+  const lessonDerivations = useMemo(
+    () => CONTENT_CATALOG.derivations.filter((d) => lesson.derivationIds.includes(d.id)),
+    [lesson.derivationIds],
+  );
+  const lessonExamples = useMemo(
+    () =>
+      CONTENT_CATALOG.examples.filter(
+        (ex) => ex.chapterId === lesson.chapterId && ex.sectionNumber === lesson.sectionNumber,
+      ),
+    [lesson.chapterId, lesson.sectionNumber],
+  );
+
+  const branchContext = useMemo(
+    () => ({
+      lesson,
+      step: currentStep,
+      scene: currentScene,
+      formulas: lessonFormulas,
+      derivations: lessonDerivations,
+      examples: lessonExamples,
+    }),
+    [lesson, currentStep, currentScene, lessonFormulas, lessonDerivations, lessonExamples],
+  );
+
+  const branchMap = useMemo(() => resolveBranchesForStep(branchContext), [branchContext]);
+  const branchTriggerIds = useMemo(
+    () => getStepBranchTriggerIds(branchContext, branchMap),
+    [branchContext, branchMap],
+  );
+
   const bookmarkId = `${lesson.id}::${currentStep.id}`;
   const isBookmarked = Boolean(userState.bookmarks[bookmarkId]);
   const savedAnnotation = userState.annotations[bookmarkId]?.text ?? '';
@@ -86,9 +167,11 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
       if (activeTab !== 'understand') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
+        setBranchStack([]);
         setStepIndex((i) => Math.min(lesson.steps.length - 1, i + 1));
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
+        setBranchStack([]);
         setStepIndex((i) => Math.max(0, i - 1));
       } else if (e.key.toLowerCase() === 'b' && !e.ctrlKey && !e.metaKey) {
         toggleBookmark({
@@ -103,17 +186,33 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeTab, lesson, currentStep, toggleBookmark]);
 
-  const visitedSet = new Set(savedProgress?.visitedStepIndices ?? [stepIndex]);
-  const lessonQuestions = CONTENT_CATALOG.questions.filter((q) => q.lessonId === lesson.id);
+  const handleSelectEntryMode = (mode: 'scratch' | 'normal') => {
+    setEntryMode(mode);
+    setLessonEntryMode(lesson.id, mode);
+    setBranchStack([]);
+    setActiveTab('understand');
+    setStepIndex(mode === 'scratch' ? scratchStartIndex : normalStartIndex);
+  };
 
-  // Adjacent Chapter 1 ready lessons
-  const ch1Lessons = CONTENT_CATALOG.lessons;
-  const lessonIdx = ch1Lessons.findIndex((l) => l.id === lesson.id);
-  const prevLesson = lessonIdx > 0 ? ch1Lessons[lessonIdx - 1] : null;
-  const nextLesson = lessonIdx >= 0 && lessonIdx < ch1Lessons.length - 1 ? ch1Lessons[lessonIdx + 1] : null;
+  const handleStepChange = (nextIdx: number) => {
+    setBranchStack([]);
+    setStepIndex(nextIdx);
+  };
+
+  const visitedSet = new Set(savedProgress?.visitedStepIndices ?? [stepIndex]);
+
+  const allLessons = CONTENT_CATALOG.lessons;
+  const lessonIdx = allLessons.findIndex((l) => l.id === lesson.id);
+  const prevLesson = lessonIdx > 0 ? allLessons[lessonIdx - 1] : null;
+  const nextLesson = lessonIdx >= 0 && lessonIdx < allLessons.length - 1 ? allLessons[lessonIdx + 1] : null;
+
+  const activeSceneStateId =
+    branchStack.length > 0
+      ? branchStack[branchStack.length - 1].parentSceneStateId
+      : currentStep.sceneStateId;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Lesson Header */}
       <header
         style={{
@@ -122,7 +221,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: '12px',
-          paddingBottom: '14px',
+          paddingBottom: '12px',
           borderBottom: '1px solid var(--border-subtle)',
         }}
       >
@@ -152,7 +251,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
           <h1 className="display-heading" style={{ margin: 0, fontSize: '21px' }}>
             {lesson.title}
           </h1>
-          <p style={{ margin: '6px 0 0', fontSize: '13.5px', color: 'var(--text-secondary)', maxWidth: '820px' }}>
+          <p style={{ margin: '5px 0 0', fontSize: '13.5px', color: 'var(--text-secondary)', maxWidth: '820px' }}>
             {lesson.purpose}
           </p>
         </div>
@@ -172,6 +271,50 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
           ))}
         </div>
       </header>
+
+      {/* Version 3.0 Two-Mode Entry Choice Strip */}
+      <section
+        className="surface-panel"
+        aria-label="Learning entry path"
+        style={{
+          padding: '10px 14px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '10px',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <span className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--uv-soft)' }}>
+            <Compass size={13} />
+            <span>ENTRY PATH:</span>
+          </span>
+          <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
+            {entryMode === 'scratch'
+              ? lesson.entryModes?.scratchSummary ??
+                'Elementary foundations first (matter, particles, charge, math) → full board mastery.'
+              : lesson.entryModes?.normalSummary ??
+                'Direct conceptual entry point → full derivation & board mastery.'}
+          </span>
+        </div>
+        <div className="tab-strip" role="group" aria-label="Entry choice selector">
+          <button
+            type="button"
+            className={`tab-btn ${entryMode === 'scratch' ? 'active' : ''}`}
+            onClick={() => handleSelectEntryMode('scratch')}
+          >
+            Start from scratch
+          </button>
+          <button
+            type="button"
+            className={`tab-btn ${entryMode === 'normal' ? 'active' : ''}`}
+            onClick={() => handleSelectEntryMode('normal')}
+          >
+            Teach normally
+          </button>
+        </div>
+      </section>
 
       {/* Expandable Prerequisites */}
       {lesson.prerequisites.length > 0 && (
@@ -242,7 +385,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
           {lesson.usesVisualStage && currentScene && (
             <SceneRenderer
               scene={currentScene}
-              stateId={currentStep.sceneStateId}
+              stateId={activeSceneStateId}
               altText={currentStep.altText}
               reducedMotion={userState.settings.reducedMotion}
             />
@@ -282,8 +425,8 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
                     type="button"
                     className="btn"
                     style={{ padding: '4px 9px', fontSize: '12px' }}
-                    onClick={() => setStepIndex(0)}
-                    title="Restart lesson from Step 1"
+                    onClick={() => handleStepChange(0)}
+                    title="Restart lesson from Step 1 (Start from scratch)"
                   >
                     <RotateCcw size={13} />
                     <span>Restart</span>
@@ -301,7 +444,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
                       key={st.id}
                       type="button"
                       disabled={!isVisited && !isCurrent}
-                      onClick={() => setStepIndex(idx)}
+                      onClick={() => handleStepChange(idx)}
                       title={isVisited ? `Jump to Step ${idx + 1}: ${st.title}` : `Step ${idx + 1} (advance with Next)`}
                       style={{
                         minWidth: '28px',
@@ -401,6 +544,33 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
               )}
             </article>
 
+            {/* Offline Multi-Level Branching Tutor */}
+            {branchTriggerIds.length > 0 && (
+              <BranchTutorPanel
+                branchMap={branchMap}
+                triggerIds={branchTriggerIds}
+                stack={branchStack}
+                onPushBranch={(branchId) =>
+                  setBranchStack((prev) => [
+                    ...prev,
+                    {
+                      branchId,
+                      parentStepIndex: stepIndex,
+                      parentSceneStateId: currentStep.sceneStateId,
+                    },
+                  ])
+                }
+                onPopBranch={() => setBranchStack((prev) => prev.slice(0, -1))}
+                onReturnToLesson={() => {
+                  const origin = branchStack[0];
+                  setBranchStack([]);
+                  if (origin) {
+                    setStepIndex(origin.parentStepIndex);
+                  }
+                }}
+              />
+            )}
+
             {/* MCQ Check if this step has one */}
             {currentQuestion && (
               <QuizGate
@@ -417,7 +587,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
                 type="button"
                 className="btn"
                 disabled={stepIndex <= 0}
-                onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
+                onClick={() => handleStepChange(Math.max(0, stepIndex - 1))}
               >
                 <ArrowLeft size={15} />
                 <span>Previous</span>
@@ -427,7 +597,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  onClick={() => setStepIndex((i) => Math.min(lesson.steps.length - 1, i + 1))}
+                  onClick={() => handleStepChange(Math.min(lesson.steps.length - 1, stepIndex + 1))}
                 >
                   <span>Next</span>
                   <ArrowRight size={15} />
@@ -498,32 +668,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({ lesson }) => {
       {activeTab === 'textbook' && <TextbookPane lesson={lesson} />}
 
       {/* TAB 3: EXAMINATION */}
-      {activeTab === 'examination' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '880px' }}>
-          <div className="surface-panel" style={{ padding: '16px' }}>
-            <h2 style={{ margin: '0 0 8px', fontSize: '16px' }}>
-              Exam &amp; Concept Practice for Section {lesson.sectionNumber}
-            </h2>
-            <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-              Section-specific book items and authored concept checks. Confirmed textbook mark schemes are explicitly flagged; suggested guides are clearly separated from verbatim source wording.
-            </p>
-          </div>
-
-          {lessonQuestions.map((q) => (
-            <QuizGate
-              key={q.id}
-              question={q}
-              attemptRecord={userState.quizAttempts[q.id]}
-              lessonTitle={lesson.title}
-              onAttempt={recordQuizAttempt}
-            />
-          ))}
-
-          <div className="surface-panel" style={{ padding: '16px', fontSize: '13px', color: 'var(--text-muted)' }}>
-            Book-back long/short questions and PYQs for Chapter 1 will be linked into each subsection as Batch 9 completes the Evaluation pages (pp. 73–79).
-          </div>
-        </div>
-      )}
+      {activeTab === 'examination' && <LessonExamPanel lesson={lesson} />}
 
       {/* Bottom section switcher */}
       <footer

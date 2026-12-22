@@ -84,6 +84,7 @@ interface AppStateContextValue {
     text: string;
   }) => void;
   markRevisionReviewed: (lessonId: string, sectionNumber: string, title: string, hadError?: boolean) => void;
+  setLessonEntryMode: (lessonId: string, mode: 'scratch' | 'normal') => void;
   updateSettings: (patch: Partial<AppSettings>) => void;
   importPdfFile: (file: File, numPages: number, buffer: ArrayBuffer) => Promise<void>;
   removeImportedPdf: () => Promise<void>;
@@ -317,6 +318,16 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [],
   );
 
+  const setLessonEntryMode = useCallback((lessonId: string, mode: 'scratch' | 'normal') => {
+    setUserState((prev) => ({
+      ...prev,
+      entryChoiceByLesson: {
+        ...prev.entryChoiceByLesson,
+        [lessonId]: mode,
+      },
+    }));
+  }, []);
+
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setUserState((prev) => ({
       ...prev,
@@ -371,6 +382,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     toggleBookmark,
     saveAnnotation,
     markRevisionReviewed,
+    setLessonEntryMode,
     updateSettings,
     importPdfFile,
     removeImportedPdf,

@@ -73,6 +73,33 @@ export interface SymbolIntroduction {
   unit: string;
 }
 
+export type TutorBranchKind =
+  | 'simpler'
+  | 'why'
+  | 'term'
+  | 'math'
+  | 'visual'
+  | 'example'
+  | 'prerequisite';
+
+export interface TutorBranchNode {
+  id: string;
+  kind: TutorBranchKind;
+  triggerLabel: string;
+  title: string;
+  explanation: string;
+  mathLatex?: string;
+  analogy?: string;
+  subBranchIds?: string[];
+}
+
+export interface LessonEntryModes {
+  scratchStartStepId: string;
+  normalStartStepId: string;
+  scratchSummary: string;
+  normalSummary: string;
+}
+
 export interface Step {
   id: string;
   role: StepRole;
@@ -90,6 +117,7 @@ export interface Step {
   altText: string;
   viewTransitionReason?: string;
   checkId?: string;
+  branchIds?: string[];
 }
 
 export interface SceneLegendItem {
@@ -303,6 +331,9 @@ export interface Lesson {
   quizIds: string[];
   textbookExcerpts: TextbookExcerpt[];
   misconceptionIds: string[];
+  entryModes?: LessonEntryModes;
+  branches?: Record<string, TutorBranchNode>;
+  extraPoints?: string[];
   validationStatus: ValidationStatus;
   validationNotes: string;
 }

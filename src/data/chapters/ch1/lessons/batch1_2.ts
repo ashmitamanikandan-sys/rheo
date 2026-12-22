@@ -81,6 +81,7 @@ export const CH1_LESSONS_BATCH1_2: Lesson[] = [
         sceneId: 'scene-ch1-1-2',
         sceneStateId: 'fig1-2-pair',
         altText: 'Vector force F21 directed along unit vector r_hat_12.',
+        branchIds: ['b-12-simpler-coulomb', 'b-12-math-rhat', 'b-12-math-r2', 'b-12-term-eps0', 'b-12-example-water'],
       },
       {
         id: 'ch1-1-2-s3',
@@ -181,6 +182,63 @@ export const CH1_LESSONS_BATCH1_2: Lesson[] = [
       'misc-coulomb-medium-independent',
       'misc-permittivity-numerator',
     ],
+    entryModes: {
+      scratchStartStepId: 'ch1-1-2-s1',
+      normalStartStepId: 'ch1-1-2-s2',
+      scratchSummary: 'Starts from 1786 torsion balance intuition, unit vector r̂, and 1/r² scaling foundations.',
+      normalSummary: 'Begins straight at Coulomb’s vector law Eq. (1.2) and proceeds through medium ε_r & gravitation comparison.',
+    },
+    extraPoints: [
+      '1 C is an enormous everyday charge: two +1 C charges placed 1 m apart repel with 9 × 10⁹ N (~weight of a million tonnes!).',
+      'Water’s huge relative permittivity ε_r = 80 lowers electrostatic attraction between Na⁺ and Cl⁻ ions by 80×, explaining why table salt dissolves readily in water.',
+    ],
+    branches: {
+      'b-12-simpler-coulomb': {
+        id: 'b-12-simpler-coulomb',
+        kind: 'simpler',
+        triggerLabel: 'Simpler: why q₁q₂ / r²?',
+        title: 'Two Intuitive Rules Inside Coulomb’s Formula',
+        explanation:
+          'Bigger charges pull/push harder in proportion to q₁ × q₂, and moving farther apart weakens the push like light spreading over the surface of a sphere (area 4πr²), giving 1/r².',
+        subBranchIds: ['b-12-math-r2'],
+      },
+      'b-12-math-rhat': {
+        id: 'b-12-math-rhat',
+        kind: 'math',
+        triggerLabel: 'Math help: What is r̂₁₂?',
+        title: 'Unit Vector r̂₁₂ Sets Direction Without Changing Size',
+        explanation:
+          'Take displacement vector r⃗₁₂ pointing from q₁ to q₂ and divide by its length r: |r̂₁₂| = 1. If q₁q₂ > 0 (like signs), F⃗₂₁ points along +r̂₁₂ (repulsion away from q₁). If q₁q₂ < 0 (unlike signs), the minus sign reverses F⃗₂₁ toward q₁ (attraction)!',
+        mathLatex: '\\hat{r}_{12} = \\frac{\\vec{r}_{12}}{|\\vec{r}_{12}|}, \\qquad |\\hat{r}_{12}| = 1',
+      },
+      'b-12-math-r2': {
+        id: 'b-12-math-r2',
+        kind: 'math',
+        triggerLabel: 'Math help: Distance doubling (1/r²)',
+        title: 'Calculator-Free Inverse-Square Scaling',
+        explanation:
+          'If r becomes 2r, denominator becomes (2r)² = 4r², so F_new = F/4. If r is halved (r/2), denominator becomes (1/2)² r² = r²/4, so F multiplies by 4!',
+        mathLatex: '\\frac{F_{\\text{new}}}{F_{\\text{old}}} = \\left(\\frac{r_{\\text{old}}}{r_{\\text{new}}}\\right)^2',
+      },
+      'b-12-term-eps0': {
+        id: 'b-12-term-eps0',
+        kind: 'term',
+        triggerLabel: 'Unfamiliar term: Permittivity ε₀',
+        title: 'Meaning of Permittivity ε₀ and Medium Permittivity ε',
+        explanation:
+          'ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻² measures how easily free space supports electric field lines. A material medium polarizes internally and opposes the field, increasing ε = ε₀ ε_r and weakening net force between immersed charges.',
+        subBranchIds: ['b-12-example-water'],
+      },
+      'b-12-example-water': {
+        id: 'b-12-example-water',
+        kind: 'example',
+        triggerLabel: 'Another example: Salt (NaCl) in water',
+        title: 'Real-World Medium Effect (Example 1.2)',
+        explanation:
+          'In air (ε_r ≈ 1), +2 μC and −3 μC at 1 m attract with 54 mN. Immersed in water (ε_r = 80), attraction drops to 54 / 80 = 0.675 mN. The exact same 80× screening lets water break Na⁺Cl⁻ ionic bonds!',
+        mathLatex: 'F_{\\text{water}} = \\frac{54\\text{ mN}}{80} = 0.675\\text{ mN}',
+      },
+    },
     validationStatus: 'source_checked_ai_reasoned_pending_human_review',
     validationNotes: 'Verified against PDF pp. 12–17 (printed pp. 4–9, Figs. 1.2–1.3, Examples 1.2–1.4). Pending independent human review.',
   },

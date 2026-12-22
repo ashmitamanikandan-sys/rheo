@@ -1,4 +1,4 @@
-export const PROGRESS_SCHEMA_VERSION = 1;
+export const PROGRESS_SCHEMA_VERSION = 2;
 
 export interface QuizAttemptRecord {
   questionId: string;
@@ -74,5 +74,6 @@ export interface UserStateBackup {
   annotations: Record<string, StepAnnotation>;
   bookmarks: Record<string, BookmarkRecord>;
   misconceptions: Record<string, MisconceptionRecord>;
+  entryChoiceByLesson: Record<string, 'scratch' | 'normal'>;
   settings: AppSettings;
 }

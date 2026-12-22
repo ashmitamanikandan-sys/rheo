@@ -17,7 +17,8 @@ import { CURRICULUM_CHAPTERS, CURRICULUM_SECTIONS } from '../../src/data/curricu
 import { buildAskChatGPTPrompt } from '../../src/engine/handoff/chatgptContext';
 import { computeNextRevisionItem, isDueForRevision } from '../../src/engine/revision/spaced';
 import { serializeBackup, validateAndParseBackup } from '../../src/engine/storage/backup';
-import { createEmptyState } from '../../src/engine/storage/db';
+import { createEmptyState, migrateState } from '../../src/engine/storage/db';
+import { getStepBranchTriggerIds, resolveBranchesForStep } from '../../src/engine/tutor/branching';
 import { validateContentBundle } from '../../src/engine/validation/schema';
 
 describe('Content Schema & Curriculum Integrity', () => {
@@ -116,5 +117,55 @@ describe('Backup Serialization & Ask ChatGPT Local Builder', () => {
     expect(prompt).toContain('Printed p. 3–4');
     expect(prompt).toContain('q = n e');
     expect(prompt).toContain('Why must n be an integer?');
+  });
+
+  it('migrates v1 progress cleanly to v2 without losing existing data and resolves branching tutor nodes', () => {
+    const v1State = {
+      schemaVersion: 1,
+      exportedAt: '2026-12-16T10:00:00Z',
+      lessonProgress: {
+        'ch1-1-1': {
+          lessonId: 'ch1-1-1',
+          lastStepIndex: 4,
+          visitedStepIndices: [0, 1, 2, 3, 4],
+          activeTab: 'understand',
+          consumed: false,
+          lastVisitedAt: '2026-12-16T10:00:00Z',
+        },
+      },
+      quizAttempts: {},
+      revisionQueue: {},
+      annotations: {},
+      bookmarks: {},
+      misconceptions: {},
+      settings: { reducedMotion: false, focusModeDefault: false, pdfPageOffset: 8 },
+    };
+    const migrated = migrateState(v1State);
+    expect(migrated.schemaVersion).toBe(2);
+    expect(migrated.lessonProgress['ch1-1-1']?.lastStepIndex).toBe(4);
+    expect(migrated.entryChoiceByLesson).toEqual({});
+
+    const sec11 = CH1_LESSONS[0];
+    const resolved = resolveBranchesForStep({
+      lesson: sec11,
+      step: sec11.steps[0],
+      scene: CH1_SCENES[0],
+      formulas: [],
+      derivations: [],
+      examples: [],
+    });
+    const triggers = getStepBranchTriggerIds(
+      {
+        lesson: sec11,
+        step: sec11.steps[0],
+        scene: CH1_SCENES[0],
+        formulas: [],
+        derivations: [],
+        examples: [],
+      },
+      resolved,
+    );
+    expect(triggers.length).toBeGreaterThanOrEqual(3);
+    expect(resolved['b-11-simpler-all-forces']?.subBranchIds).toContain('b-11-deep-atom');
   });
 });

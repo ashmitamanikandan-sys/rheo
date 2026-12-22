@@ -35,9 +35,11 @@
   --semantic-field: #7657ff;
   --semantic-info: #78b7ff;
 
-  /* Typography */
-  --font-display: 'Michroma', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Typography — Version 3.0 hierarchy */
+  --font-wordmark: 'Michroma', sans-serif;
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Bodoni Moda', Georgia, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Scale & spacing */

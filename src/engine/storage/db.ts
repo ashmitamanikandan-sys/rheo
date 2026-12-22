@@ -49,6 +49,7 @@ export function createEmptyState(): UserStateBackup {
     annotations: {},
     bookmarks: {},
     misconceptions: {},
+    entryChoiceByLesson: {},
     settings: { ...DEFAULT_SETTINGS },
   };
 }
@@ -89,6 +90,10 @@ export function migrateState(raw: unknown): UserStateBackup {
     bookmarks: obj.bookmarks && typeof obj.bookmarks === 'object' ? obj.bookmarks : {},
     misconceptions:
       obj.misconceptions && typeof obj.misconceptions === 'object' ? obj.misconceptions : {},
+    entryChoiceByLesson:
+      obj.entryChoiceByLesson && typeof obj.entryChoiceByLesson === 'object'
+        ? obj.entryChoiceByLesson
+        : {},
     settings: {
       ...DEFAULT_SETTINGS,
       ...(obj.settings && typeof obj.settings === 'object' ? obj.settings : {}),

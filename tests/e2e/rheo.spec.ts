@@ -30,9 +30,27 @@ test('rheo. Batch 0 end-to-end flow, persistence, and visual screenshots', async
     fullPage: false,
   });
 
-  // 3. Enter Section 1.1 -> step forward, test Replay, test QuizGate hint & rationale, save note, bookmark
+  // 3. Enter Section 1.1 -> test Version 3.0 Two-Mode Entry, Branching Tutor, Examination Training, QuizGate, note, bookmark
   await page.goto('/#/lesson/ch1-1-1');
   await expect(page.getByRole('heading', { name: 'Introduction to Electrostatics' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start from scratch' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Teach normally' })).toBeVisible();
+
+  // Test two-mode switching: Teach normally jumps to Step 3, Start from scratch returns to Step 1
+  await page.getByRole('button', { name: 'Teach normally' }).click();
+  await expect(page.getByText(/Step 3 of 8/i)).toBeVisible();
+  await page.getByRole('button', { name: 'Start from scratch' }).click();
+  await expect(page.getByText(/Step 1 of 8/i)).toBeVisible();
+
+  // Test offline multi-level branching tutor & stack return
+  await page.getByRole('button', { name: /Simpler: why are pushes electrical/i }).click();
+  await expect(page.getByText(/Why Every Touch Is an Electrical Push/i)).toBeVisible();
+  await page.getByRole('button', { name: /Deeper prerequisite: Neutral atom/i }).click();
+  await expect(page.getByText(/If Atoms Are Neutral, Why Do They Repel/i)).toBeVisible();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(page.getByText(/Why Every Touch Is an Electrical Push/i)).toBeVisible();
+  await page.getByRole('button', { name: /Return to step 1/i }).click();
+
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `${testInfo.project.name}-03-lesson-1-1-step1.png`),
     fullPage: false,
@@ -64,9 +82,14 @@ test('rheo. Batch 0 end-to-end flow, persistence, and visual screenshots', async
   const noteBox = page.getByLabel(/Personal Step Note/i);
   await noteBox.fill('Remember: normal force is atomic EM repulsion.');
 
-  // Switch tab to Textbook and back without losing step
+  // Switch tab to Textbook & Examination (Quick Answer + Training) and back without losing step
   await page.getByRole('tab', { name: 'Textbook' }).click();
   await expect(page.getByText(/Verified Textbook Excerpt/i)).toBeVisible();
+  await page.getByRole('tab', { name: 'Examination' }).click();
+  await expect(page.getByRole('button', { name: 'Quick Answer' })).toBeVisible();
+  await expect(page.getByText(/EXTRA POINTS/i)).toBeVisible();
+  await page.getByRole('button', { name: 'Optional Training' }).click();
+  await expect(page.getByText(/SENTENCE-BY-SENTENCE RECALL/i)).toBeVisible();
   await page.getByRole('tab', { name: 'Understand' }).click();
   await expect(page.getByText(/Step 6 of 8/i)).toBeVisible();
 
